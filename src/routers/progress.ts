@@ -3,7 +3,7 @@ import db from "../db";
 
 const router = Router();
 
-// GET: Получить прогресс пользователя
+// Получить прогресс пользователя
 router.get("/:userId", (req: Request, res: Response) => {
   const { userId } = req.params;
   const stmt = db.prepare("SELECT snapshot FROM progress WHERE user_id = ?");
@@ -21,7 +21,7 @@ router.get("/:userId", (req: Request, res: Response) => {
   }
 });
 
-// PUT: Сохранить или обновить прогресс
+// Сохранить или обновить прогресс
 router.put("/:userId", (req: Request, res: Response) => {
   const { userId } = req.params;
   const snapshot = req.body;

@@ -9,7 +9,6 @@ const PORT = process.env.PORT || 3001;
 app.use(cors()); // Разрешаем запросы с фронтенда
 app.use(express.json({ limit: "5mb" })); // Парсим JSON
 
-// Роуты
 app.use("/api/progress", progressRouter);
 
 app.listen(PORT, () => {
